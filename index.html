@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول للموقع</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1b4332, #2d6a4f);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            color: #333;
+        }
+        .card {
+            background: #ffffff;
+            padding: 35px 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+        h2 {
+            color: #1b4332;
+            margin-bottom: 10px;
+        }
+        .step-indicator {
+            font-size: 14px;
+            color: #777;
+            margin-bottom: 25px;
+        }
+        .step {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        .step.active {
+            display: block;
+        }
+        label {
+            display: block;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #222;
+        }
+        input, select {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box;
+            margin-bottom: 20px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        input:focus, select:focus {
+            border-color: #2d6a4f;
+        }
+        .btn-group {
+            display: flex;
+            gap: 10px;
+        }
+        button {
+            flex: 1;
+            padding: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .btn-next {
+            background-color: #2d6a4f;
+            color: white;
+        }
+        .btn-next:hover {
+            background-color: #1b4332;
+        }
+        .btn-prev {
+            background-color: #e0e0e0;
+            color: #333;
+        }
+        .btn-prev:hover {
+            background-color: #ccc;
+        }
+        .error {
+            color: #d90429;
+            font-size: 14px;
+            margin-top: -10px;
+            margin-bottom: 15px;
+            display: none;
+        }
+        /* تنسيق شاشة النهاية */
+        #finalMessage {
+            display: none;
+            animation: fadeIn 0.6s ease-in-out;
+            padding: 20px 0;
+        }
+        #loveText {
+            font-size: 28px;
+            font-weight: bold;
+            color: #d90429;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div id="headerSection">
+        <h2>أهلاً بك في موقعنا</h2>
+        <div class="step-indicator" id="stepText">خطوة 1 من 6</div>
+    </div>
+
+    <form id="entryForm">
+        <!-- الخطوة 1: الاسم -->
+        <div class="step active" id="step1">
+            <label for="fullName">ما هو اسمك بالكامل؟</label>
+            <input type="text" id="fullName" placeholder="اكتب اسمك هنا...">
+            <div class="error" id="err1">يرجى إدخال اسمك للمتابعة</div>
+            <button type="button" class="btn-next" onclick="nextStep(1)">التالي</button>
+        </div>
+
+        <!-- الخطوة 2: رقم التليفون -->
+        <div class="step" id="step2">
+            <label for="phone">ما هو رقم تليفونك؟</label>
+            <input type="tel" id="phone" placeholder="01xxxxxxxxx">
+            <div class="error" id="err2">يرجى إدخال رقم هاتف صحيح (11 رقم)</div>
+            <div class="btn-group">
+                <button type="button" class="btn-prev" onclick="prevStep(2)">السابق</button>
+                <button type="button" class="btn-next" onclick="nextStep(2)">التالي</button>
+            </div>
+        </div>
+
+        <!-- الخطوة 3: تاريخ الميلاد -->
+        <div class="step" id="step3">
+            <label for="dob">ما هو تاريخ ميلادك؟</label>
+            <input type="date" id="dob">
+            <div class="error" id="err3">يرجى تحديد تاريخ ميلادك</div>
+            <div class="btn-group">
+                <button type="button" class="btn-prev" onclick="prevStep(3)">السابق</button>
+                <button type="button" class="btn-next" onclick="nextStep(3)">التالي</button>
+            </div>
+        </div>
+
+        <!-- الخطوة 4: المحافظة -->
+        <div class="step" id="step4">
+            <label for="gov">من أي محافظة أنت؟</label>
+            <select id="gov">
+                <option value="">-- اختر المحافظة --</option>
+                <option value="القاهرة">القاهرة</option>
+                <option value="الجيزة">الجيزة</option>
+                <option value="الإسكندرية">الإسكندرية</option>
+                <option value="كفر الشيخ">كفر الشيخ</option>
+                <option value="الدقهلية">الدقهلية</option>
+                <option value="الغربية">الغربية</option>
+                <option value="الشرقية">الشرقية</option>
+                <option value="المنوفية">المنوفية</option>
+                <option value="البحيرة">البحيرة</option>
+                <option value="دمياط">دمياط</option>
+                <option value="بورسعيد">بورسعيد</option>
+                <option value="الإسماعيلية">الإسماعيلية</option>
+                <option value="السويس">السويس</option>
+                <option value="الفيوم">الفيوم</option>
+                <option value="بني سويف">بني سويف</option>
+                <option value="المنيا">المنيا</option>
+                <option value="أسيوط">أسيوط</option>
+                <option value="سوهاج">سوهاج</option>
+                <option value="قنا">قنا</option>
+                <option value="الأقصر">الأقصر</option>
+                <option value="أسوان">أسوان</option>
+                <option value="مطروح">مطروح</option>
+                <option value="الوادي الجديد">الوادي الجديد</option>
+                <option value="البحر الأحمر">البحر الأحمر</option>
+                <option value="شمال سيناء">شمال سيناء</option>
+                <option value="جنوب سيناء">جنوب سيناء</option>
+                <option value="القليوبية">القليوبية</option>
+            </select>
+            <div class="error" id="err4">يرجى اختيار المحافظة</div>
+            <div class="btn-group">
+                <button type="button" class="btn-prev" onclick="prevStep(4)">السابق</button>
+                <button type="button" class="btn-next" onclick="nextStep(4)">التالي</button>
+            </div>
+        </div>
+
+        <!-- الخطوة 5: النوع والحالة الاجتماعية -->
+        <div class="step" id="step5">
+            <label for="gender">النوع:</label>
+            <select id="gender">
+                <option value="">-- اختر النوع --</option>
+                <option value="ذكر">ذكر</option>
+                <option value="أنثى">أنثى</option>
+            </select>
+
+            <label for="status">الحالة الاجتماعية:</label>
+            <select id="status">
+                <option value="">-- اختر الحالة --</option>
+                <option value="أعزب">أعزب / آنسة</option>
+                <option value="متزوج">متزوج / متزوجة</option>
+            </select>
+            <div class="error" id="err5">يرجى اختيار النوع والحالة الاجتماعية</div>
+            <div class="btn-group">
+                <button type="button" class="btn-prev" onclick="prevStep(5)">السابق</button>
+                <button type="button" class="btn-next" onclick="nextStep(5)">التالي</button>
+            </div>
+        </div>
+
+        <!-- الخطوة 6: العمر -->
+        <div class="step" id="step6">
+            <label for="age">عمرك كام سنة؟</label>
+            <input type="number" id="age" min="10" max="100" placeholder="مثال: 25">
+            <div class="error" id="err6">يرجى إدخال عمر صحيح</div>
+            <div class="btn-group">
+                <button type="button" class="btn-prev" onclick="prevStep(6)">السابق</button>
+                <button type="button" class="btn-next" onclick="submitData()">إنهاء</button>
+            </div>
+        </div>
+    </form>
+
+    <!-- شاشة الرسالة النهائية -->
+    <div id="finalMessage">
+        <div id="loveText"></div>
+        <button type="button" class="btn-next" style="width: 100%;" onclick="goHome()">اضغط هنا للدخول للموقع</button>
+    </div>
+</div>
+
+<script>
+    function showStep(stepNumber) {
+        document.querySelectorAll('.step').forEach(el => el.classList.remove('active'));
+        document.getElementById('step' + stepNumber).classList.add('active');
+        document.getElementById('stepText').innerText = خطوة ${stepNumber} من 6;
+    }
+
+    function nextStep(current) {
+        let isValid = false;
+
+        if (current === 1) {
+            const name = document.getElementById('fullName').value.trim();
+            isValid = name.length >= 2;
+            document.getElementById('err1').style.display = isValid ? 'none' : 'block';
+        } 
+        else if (current === 2) {
+            const phone = document.getElementById('phone').value.trim();
+            isValid = /^01[0125][0-9]{8}$/.test(phone);
+            document.getElementById('err2').style.display = isValid ? 'none' : 'block';
+        } 
+        else if (current === 3) {
+            const dob = document.getElementById('dob').value;
+            isValid = dob !== '';
+            document.getElementById('err3').style.display = isValid ? 'none' : 'block';
+            
+            if(isValid) {
+                const birthDate = new Date(dob);
+                const today = new Date();
+                let calculatedAge = today.getFullYear() - birthDate.getFullYear();
+                const m = today.getMonth() - birthDate.getMonth();
+                if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
+                    calculatedAge--;
+                }
+                document.getElementById('age').value = calculatedAge;
+            }
+        } 
+        else if (current === 4) {
+            const gov = document.getElementById('gov').value;
+            isValid = gov !== '';
+            document.getElementById('err4').style.display = isValid ? 'none' : 'block';
+        } 
+        else if (current === 5) {
+            const gender = document.getElementById('gender').value;
+            const status = document.getElementById('status').value;
+            isValid = (gender !== '' && status !== '');
+            document.getElementById('err5').style.display = isValid ? 'none' : 'block';
+        }
+
+        if (isValid) {
+            showStep(current + 1);
+        }
+    }
+
+    function prevStep(current) {
+        showStep(current - 1);
+    }
+
+    function submitData() {
+        const age = document.getElementById('age').value;
+        if (age === '' || age < 10 || age > 100) {
+            document.getElementById('err6').style.display = 'block';
+            return;
+        }
+        document.getElementById('err6').style.display = 'none';
+
+        const userName = document.getElementById('fullName').value.trim();
+
+        const userData = {
+            name: userName,
+            phone: document.getElementById('phone').value,
+            dob: document.getElementById('dob').value,
+            gov: document.getElementById('gov').value,
+            gender: document.getElementById('gender').value,
+            status: document.getElementById('status').value,
+            age: age
+        };
+
+        localStorage.setItem('visitorData', JSON.stringify(userData));
+
+        // إخفاء الأسئلة وإظهار رسالة "بحبك" بالاسم
+        document.getElementById('entryForm').style.display = 'none';
+        document.getElementById('headerSection').style.display = 'none';
+        document.getElementById('loveText').innerText = بحبك يا ${userName} ❤️;
+        document.getElementById('finalMessage').style.display = 'block';
+    }
+
+    function goHome() {
+        window.location.href = "home.html";
+    }
+</script>
+
+</body>
+</html>
